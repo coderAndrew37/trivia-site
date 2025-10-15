@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Helalink - Earn Ksh 50 Per Question!</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Helalink Quiz Challenge</h1>
+      <p class="subtitle">Test your knowledge and earn rewards!</p>
+      <div class="reward-badge">Earn Ksh 50 for each correct answer!</div>
+
+      <div class="stats-bar">
+        <div class="stat-item">
+          <div class="stat-value" id="current-score">0</div>
+          <div class="stat-label">Correct Answers</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="current-earnings">Ksh 0</div>
+          <div class="stat-label">Earnings</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="questions-answered">0/10</div>
+          <div class="stat-label">Progress</div>
+        </div>
+      </div>
+
+      <div class="timer">
+        <i class="fas fa-clock"></i>
+        <span>Time Spent: <span id="time-spent">0:00</span></span>
+      </div>
+
+      <div class="progress-container">
+        <div class="progress-bar">
+          <div class="progress" id="progress"></div>
+        </div>
+      </div>
+
+      <div class="questions-container" id="questions-container">
+        <!-- Questions will be dynamically inserted here -->
+      </div>
+
+      <div class="navigation">
+        <button id="prev-btn" disabled>
+          <i class="fas fa-arrow-left"></i> Previous Question
+        </button>
+        <button id="next-btn">
+          Next Question <i class="fas fa-arrow-right"></i>
+        </button>
+        <button id="submit-btn" style="display: none">
+          <i class="fas fa-paper-plane"></i> Submit Quiz
+        </button>
+      </div>
+
+      <div class="results-container" id="results-container">
+        <h2 class="results-title">Quiz Completed!</h2>
+        <div class="score-display">
+          Your Score: <span id="score">0</span>/10
+        </div>
+        <div class="earnings">
+          Total Earnings: Ksh <span id="earnings">0</span>
+        </div>
+        <p>Great job! You've completed the Helalink Quiz.</p>
+        <div style="margin-top: 30px">
+          <button id="restart-btn">
+            <i class="fas fa-redo"></i> Take Quiz Again
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="notification" id="notification">
+      <i class="fas fa-coins"></i>
+      <div class="notification-content">
+        <h3>Money Earned!</h3>
+        <p>You just earned <strong>Ksh 50</strong>!</p>
+      </div>
+    </div>
+
+    <div class="celebrate" id="celebrate"></div>
+
+    <script src="index.js"></script>
+  </body>
+</html>
