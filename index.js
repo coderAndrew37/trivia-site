@@ -68,7 +68,8 @@ let currentQuestionIndex = 0;
 let score = 0;
 let userAnswers = new Array(questions.length).fill(null);
 const rewardPerQuestion = 50;
-let startTime;
+let quizTimeLimit = 600; // 10 minutes in seconds
+let timeRemaining = quizTimeLimit;
 let timerInterval;
 
 // DOM elements
@@ -85,7 +86,8 @@ const currentScoreElement = document.getElementById("current-score");
 const currentEarningsElement = document.getElementById("current-earnings");
 const questionsAnsweredElement = document.getElementById("questions-answered");
 const notification = document.getElementById("notification");
-const timeSpentElement = document.getElementById("time-spent");
+const timeRemainingElement = document.getElementById("time-remaining");
+const timerWarning = document.getElementById("timer-warning");
 
 // Initialize the quiz
 function initQuiz() {
@@ -93,11 +95,12 @@ function initQuiz() {
   currentQuestionIndex = 0;
   score = 0;
   userAnswers = new Array(questions.length).fill(null);
+  timeRemaining = quizTimeLimit;
 
   // Start timer
-  startTime = new Date();
   clearInterval(timerInterval);
   timerInterval = setInterval(updateTimer, 1000);
+  updateTimerDisplay();
 
   // Generate all questions
   generateAllQuestions();
@@ -108,6 +111,9 @@ function initQuiz() {
 
   // Show first question as active
   setActiveQuestion(0);
+
+  // Hide warning initially
+  timerWarning.classList.remove("show");
 }
 
 // Generate all questions in the container
@@ -120,13 +126,13 @@ function generateAllQuestions() {
     questionElement.id = `question-${index}`;
 
     questionElement.innerHTML = `
-                    <div class="question-number">Question ${index + 1} of ${
+      <div class="question-number">Question ${index + 1} of ${
       questions.length
     }</div>
-                    <div class="question-text">${question.question}</div>
-                    <div class="options-container" id="options-${index}"></div>
-                    <div class="feedback" id="feedback-${index}"></div>
-                `;
+      <div class="question-text">${question.question}</div>
+      <div class="options-container" id="options-${index}"></div>
+      <div class="feedback" id="feedback-${index}"></div>
+    `;
 
     questionsContainer.appendChild(questionElement);
 
@@ -339,11 +345,31 @@ function prevQuestion() {
 
 // Update timer
 function updateTimer() {
-  const now = new Date();
-  const diff = Math.floor((now - startTime) / 1000);
-  const minutes = Math.floor(diff / 60);
-  const seconds = diff % 60;
-  timeSpentElement.textContent = `${minutes}:${seconds
+  if (timeRemaining > 0) {
+    timeRemaining--;
+    updateTimerDisplay();
+
+    // Show warning when time is running out
+    if (timeRemaining === 60) {
+      timerWarning.classList.add("show");
+    }
+
+    // Add critical time styling
+    if (timeRemaining <= 30) {
+      timeRemainingElement.classList.add("time-critical");
+    }
+  } else {
+    // Time's up - automatically submit the quiz
+    clearInterval(timerInterval);
+    submitQuiz();
+  }
+}
+
+// Update timer display
+function updateTimerDisplay() {
+  const minutes = Math.floor(timeRemaining / 60);
+  const seconds = timeRemaining % 60;
+  timeRemainingElement.textContent = `${minutes}:${seconds
     .toString()
     .padStart(2, "0")}`;
 }
@@ -361,17 +387,40 @@ function submitQuiz() {
     }
   }
 
-  // Show results
-  document.querySelector(".quiz-container").style.display = "none";
-  resultsContainer.style.display = "block";
+  // Calculate earnings
+  const totalEarnings = score * rewardPerQuestion;
 
-  scoreElement.textContent = score;
-  earningsElement.textContent = score * rewardPerQuestion;
+  // Show SweetAlert with summary
+  Swal.fire({
+    title: "Quiz Submitted!",
+    html: `
+      <div style="text-align: left; margin: 20px 0;">
+        <p><strong>Your Score:</strong> ${score}/${questions.length}</p>
+        <p><strong>Correct Answers:</strong> ${score}</p>
+        <p><strong>Total Earnings:</strong> Ksh ${totalEarnings}</p>
+        <p><strong>Time Taken:</strong> ${formatTimeTaken()}</p>
+      </div>
+    `,
+    icon: "success",
+    confirmButtonText: "OK",
+    confirmButtonColor: "#4a7bc8",
+    customClass: {
+      popup: "sweet-alert-popup",
+    },
+  }).then((result) => {
+    if (result.isConfirmed) {
+      // Redirect to thank you page
+      window.location.href = "thank-you.html";
+    }
+  });
+}
 
-  // Add celebration for good score
-  if (score >= 7) {
-    createConfetti();
-  }
+// Format time taken for display
+function formatTimeTaken() {
+  const timeTaken = quizTimeLimit - timeRemaining;
+  const minutes = Math.floor(timeTaken / 60);
+  const seconds = timeTaken % 60;
+  return `${minutes}:${seconds.toString().padStart(2, "0")}`;
 }
 
 // Restart the quiz

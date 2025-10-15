@@ -87,6 +87,51 @@ h1 {
   color: #666;
 }
 
+.timer-container {
+  margin-bottom: 20px;
+}
+
+.timer {
+  font-size: 1.3rem;
+  color: #1a2a6c;
+  font-weight: 600;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #f0f7ff;
+  padding: 12px;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.timer i {
+  color: #ff9900;
+}
+
+.timer-warning {
+  display: none;
+  font-size: 1rem;
+  color: #ff6b00;
+  font-weight: 600;
+  background: #fff3e0;
+  padding: 10px;
+  border-radius: 8px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  animation: pulse 1.5s infinite;
+}
+
+.timer-warning.show {
+  display: flex;
+}
+
+.timer-warning i {
+  color: #ff6b00;
+}
+
 .progress-container {
   margin: 25px 0;
 }
@@ -369,21 +414,6 @@ button:disabled {
   opacity: 0.9;
 }
 
-.timer {
-  font-size: 1.1rem;
-  color: #1a2a6c;
-  font-weight: 600;
-  margin-bottom: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-}
-
-.timer i {
-  color: #ff9900;
-}
-
 @media (max-width: 768px) {
   .options-container {
     grid-template-columns: 1fr;
@@ -441,4 +471,20 @@ button:disabled {
   height: 100%;
   pointer-events: none;
   z-index: 999;
+}
+
+.time-critical {
+  color: #f44336 !important;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0.5;
+  }
 }
